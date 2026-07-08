@@ -1,0 +1,38 @@
+{
+	"name": "@axc-verification/acceptance-api",
+	"version": "0.1.0",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"description": "Serenity/JS + Cucumber BDD acceptance tests proving the GET /health contract, with Serenity BDD HTML report generation.",
+	"scripts": {
+		"typecheck": "tsc --noEmit",
+		"build": "tsc --noEmit",
+		"lint": "biome lint .",
+		"pretest:acceptance": "serenity-bdd update --cacheDir .serenity",
+		"test:acceptance": "NODE_OPTIONS=\"--import tsx\" cucumber-js && pnpm run report",
+		"test:acceptance:ci": "NODE_OPTIONS=\"--import tsx\" cucumber-js --publish-quiet && pnpm run report",
+		"report": "serenity-bdd run --cacheDir .serenity --source target/site/serenity --destination target/site/serenity",
+		"clean": "rimraf target .serenity"
+	},
+	"dependencies": {
+		"@axc/application-services": "workspace:*",
+		"@axc/rest": "workspace:*",
+		"@hono/node-server": "^2.0.8",
+		"hono": "catalog:"
+	},
+	"devDependencies": {
+		"@cellix/config-typescript": "workspace:*",
+		"@cucumber/cucumber": "catalog:",
+		"@serenity-js/assertions": "catalog:",
+		"@serenity-js/console-reporter": "catalog:",
+		"@serenity-js/core": "catalog:",
+		"@serenity-js/cucumber": "catalog:",
+		"@serenity-js/rest": "catalog:",
+		"@serenity-js/serenity-bdd": "catalog:",
+		"@types/node": "catalog:",
+		"rimraf": "catalog:",
+		"tsx": "^4.21.0",
+		"typescript": "catalog:"
+	}
+}

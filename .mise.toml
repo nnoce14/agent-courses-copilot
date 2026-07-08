@@ -1,0 +1,12 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[tools]
+node = "24"
+
+[settings]
+# Automatically install tools when entering the project directory
+auto_install = true
+
+[env]
+# Ensure locally installed CLIs (pnpm shims, turbo, etc.) are resolvable
+_.path = ["./node_modules/.bin"]

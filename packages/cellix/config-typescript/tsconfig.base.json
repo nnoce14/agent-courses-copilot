@@ -1,0 +1,47 @@
+{
+	"$schema": "https://json.schemastore.org/tsconfig.json",
+	"exclude": ["${configDir}/**/*.test.ts", "${configDir}/**/*.spec.ts", "${configDir}/dist", "${configDir}/node_modules"],
+	"compilerOptions": {
+		/* Type Checking */
+		"allowUnreachableCode": false,
+		"allowUnusedLabels": false,
+		"exactOptionalPropertyTypes": true,
+		"noFallthroughCasesInSwitch": true,
+		"noImplicitOverride": true,
+		"noImplicitReturns": true,
+		"noPropertyAccessFromIndexSignature": true,
+		"noUncheckedIndexedAccess": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"strict": true,
+
+		/* Modules */
+		"allowImportingTsExtensions": true,
+		"module": "NodeNext",
+		"moduleResolution": "nodenext",
+		"resolveJsonModule": true,
+		"rewriteRelativeImportExtensions": true,
+
+		/* Emit */
+		"declaration": true,
+		"declarationMap": true,
+		"sourceMap": true,
+
+		/* Interop Constraints */
+		"esModuleInterop": true,
+		"forceConsistentCasingInFileNames": true,
+		"isolatedModules": true,
+		"verbatimModuleSyntax": true,
+
+		/* Language and Environment */
+		"lib": ["ES2023"],
+		"target": "ES2022",
+
+		/* Projects */
+		"composite": true,
+		"incremental": true,
+
+		/* Completeness */
+		"skipLibCheck": true
+	}
+}

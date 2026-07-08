@@ -1,0 +1,38 @@
+{
+	"name": "@axc/service-mongoose",
+	"version": "0.1.0",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"description": "MongoDB/Mongoose adapter for agentCourses (axc), implementing the ports defined in @axc/persistence. Extension point \u2014 no domain models are scaffolded yet.",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"scripts": {
+		"build": "tsc --build",
+		"typecheck": "tsc --noEmit",
+		"watch": "tsc --build --watch",
+		"lint": "biome lint .",
+		"test": "vitest run",
+		"test:coverage": "vitest run --coverage",
+		"clean": "rimraf dist *.tsbuildinfo"
+	},
+	"dependencies": {
+		"@axc/persistence": "workspace:*",
+		"mongoose": "catalog:"
+	},
+	"devDependencies": {
+		"@cellix/config-typescript": "workspace:*",
+		"@types/node": "catalog:",
+		"@vitest/coverage-v8": "catalog:",
+		"mongodb-memory-server-core": "catalog:",
+		"rimraf": "catalog:",
+		"typescript": "catalog:",
+		"vitest": "catalog:"
+	}
+}

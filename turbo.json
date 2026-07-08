@@ -1,0 +1,72 @@
+{
+	"$schema": "https://turbo.build/schema.json",
+	"ui": "stream",
+	"globalPassThroughEnv": ["WORKTREE_NAME"],
+	"tasks": {
+		"build": {
+			"description": "Compiles TypeScript and bundles each package",
+			"dependsOn": ["^build"],
+			"inputs": [
+				"src/**/*.ts",
+				"src/**/*.tsx",
+				"src/**/*.mts",
+				"src/**/*.cts",
+				"src/**/*.json",
+				"tsconfig*.json",
+				"rolldown.config.ts",
+				"!**/*.test.*",
+				"!**/*.spec.*"
+			],
+			"outputs": ["dist/**", "build/**", "deploy/**", "*.tsbuildinfo"]
+		},
+		"test": {
+			"description": "Runs the unit/integration test suite for each package",
+			"dependsOn": ["^build"],
+			"inputs": ["$TURBO_DEFAULT$", "**/*.test.ts", "!coverage/**", "!dist/**", "!build/**"]
+		},
+		"test:arch": {
+			"description": "Runs architecture fitness tests for each package",
+			"dependsOn": ["^build", "@axc-verification/archunit-tests#build"],
+			"inputs": ["$TURBO_DEFAULT$", "!coverage/**", "!dist/**", "!build/**"]
+		},
+		"test:acceptance": {
+			"description": "Runs Serenity/Cucumber acceptance (BDD) tests and generates the Serenity report",
+			"dependsOn": ["^build"],
+			"inputs": ["$TURBO_DEFAULT$", "!coverage/**", "!dist/**", "!build/**"],
+			"outputs": ["target/**"],
+			"cache": false
+		},
+		"test:coverage": {
+			"description": "Runs tests with coverage collection",
+			"dependsOn": ["^build"],
+			"inputs": ["$TURBO_DEFAULT$", "!coverage/**", "!dist/**", "!build/**"],
+			"outputs": ["coverage/**"]
+		},
+		"lint": {
+			"description": "Runs the Biome linter",
+			"inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/biome.json"],
+			"outputs": []
+		},
+		"format": {
+			"outputs": []
+		},
+		"format:check": {
+			"outputs": []
+		},
+		"dev": {
+			"description": "Starts application dev servers with hot reloading (portless auto-detects git worktrees)",
+			"cache": false,
+			"persistent": true
+		},
+		"start": {
+			"description": "Starts the built app in an Azure Functions-compatible local runtime",
+			"dependsOn": ["build"],
+			"cache": false,
+			"persistent": true
+		},
+		"clean": {
+			"cache": false,
+			"outputs": []
+		}
+	}
+}

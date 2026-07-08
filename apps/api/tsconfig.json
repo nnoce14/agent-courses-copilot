@@ -1,0 +1,11 @@
+{
+	"extends": "@cellix/config-typescript/node",
+	"compilerOptions": {
+		"noEmit": true,
+		"composite": false,
+		"incremental": false,
+		"tsBuildInfoFile": "dist/tsconfig.tsbuildinfo"
+	},
+	"include": ["src", "rolldown.config.ts"],
+	"references": [{ "path": "../../packages/axc/domain" }, { "path": "../../packages/axc/application-services" }, { "path": "../../packages/axc/rest" }]
+}

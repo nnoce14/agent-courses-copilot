@@ -1,0 +1,46 @@
+{
+	"$schema": "https://unpkg.com/knip@5/schema.json",
+	"workspaces": {
+		"apps/api": {
+			"entry": ["scripts/*.mjs"],
+			"project": ["src/**/*.ts"]
+		},
+		"apps/docs": {
+			"entry": ["src/pages/**/*.tsx"],
+			"project": ["src/**/*.{ts,tsx}", "*.ts"]
+		},
+		"packages/cellix/config-typescript": {
+			"entry": ["tsconfig.base.json", "tsconfig.node.json", "tsconfig.vitest.json"],
+			"project": []
+		},
+		"packages/axc/domain": {
+			"project": ["src/**/*.ts"]
+		},
+		"packages/axc/application-services": {
+			"project": ["src/**/*.ts"]
+		},
+		"packages/axc/persistence": {
+			"project": ["src/**/*.ts"],
+			"ignoreDependencies": ["@axc/domain"]
+		},
+		"packages/axc/service-mongoose": {
+			"project": ["src/**/*.ts"],
+			"ignoreDependencies": ["mongodb-memory-server-core"]
+		},
+		"packages/axc/rest": {
+			"project": ["src/**/*.ts"]
+		},
+		"packages/axc-verification/archunit-tests": {
+			"entry": ["src/**/*.test.ts"],
+			"project": ["src/**/*.ts"]
+		},
+		"packages/axc-verification/acceptance-api": {
+			"entry": ["src/support/*.ts", "src/step-definitions/*.ts"],
+			"project": ["src/**/*.ts"],
+			"ignoreUnresolved": ["progress-bar"]
+		}
+	},
+	"ignore": ["portless.config.cjs"],
+	"ignoreDependencies": [],
+	"ignoreBinaries": ["snyk"]
+}

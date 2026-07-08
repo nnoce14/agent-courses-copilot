@@ -1,0 +1,9 @@
+{
+	"mcpServers": {
+		"e18e": {
+			"command": "pnpm",
+			"args": ["dlx", "@e18e/mcp"],
+			"description": "Advises coding agents on modern, performant, e18e-aligned dependency and code choices."
+		}
+	}
+}

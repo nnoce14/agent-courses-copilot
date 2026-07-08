@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+# Fast local feedback for agent- and human-authored changes. This is a
+# convenience layer only — `pnpm run verify` and CI are the actual
+# enforcement boundary (see README.md "Quality gates").
+pnpm exec lint-staged

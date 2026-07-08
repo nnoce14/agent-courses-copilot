@@ -1,0 +1,18 @@
+{
+	"name": "@cellix/config-typescript",
+	"version": "1.0.0",
+	"private": true,
+	"license": "MIT",
+	"description": "Shared TypeScript compiler configuration for agentCourses (axc) workspace packages.",
+	"main": "./tsconfig.base.json",
+	"files": [
+		"tsconfig.base.json",
+		"tsconfig.node.json",
+		"tsconfig.vitest.json"
+	],
+	"exports": {
+		"./base": "./tsconfig.base.json",
+		"./node": "./tsconfig.node.json",
+		"./vitest": "./tsconfig.vitest.json"
+	}
+}

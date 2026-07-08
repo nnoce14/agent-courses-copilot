@@ -1,0 +1,39 @@
+{
+	"name": "@apps/api",
+	"version": "0.1.0",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"description": "Composition root for agentCourses (axc): injects application-services into @axc/rest, serves it locally via @hono/node-server, and packages it for Azure Functions v4 \"Run From Package\" deployment.",
+	"main": "dist/server.js",
+	"scripts": {
+		"typecheck": "tsc --build",
+		"build": "pnpm run typecheck && pnpm run build:bundle && node scripts/create-deploy-zip.mjs",
+		"build:bundle": "rolldown -c rolldown.config.ts",
+		"lint": "biome lint .",
+		"dev": "portless run pnpm run start:dev-server",
+		"start:dev-server": "node --watch --experimental-strip-types src/server.ts",
+		"start": "node dist/server.js",
+		"test": "vitest run",
+		"test:coverage": "vitest run --coverage",
+		"clean": "rimraf dist deploy *.tsbuildinfo"
+	},
+	"dependencies": {
+		"@axc/application-services": "workspace:*",
+		"@axc/domain": "workspace:*",
+		"@axc/rest": "workspace:*",
+		"@azure/functions": "catalog:",
+		"@hono/node-server": "^2.0.8",
+		"@marplex/hono-azurefunc-adapter": "catalog:",
+		"hono": "catalog:"
+	},
+	"devDependencies": {
+		"@cellix/config-typescript": "workspace:*",
+		"@types/node": "catalog:",
+		"@vitest/coverage-v8": "catalog:",
+		"rimraf": "catalog:",
+		"rolldown": "catalog:",
+		"typescript": "catalog:",
+		"vitest": "catalog:"
+	}
+}

@@ -1,0 +1,36 @@
+{
+	"name": "@axc/persistence",
+	"version": "0.1.0",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"description": "Persistence abstractions for agentCourses (axc): repository interfaces and data-mapper contracts consumed by application-services, implemented by @axc/service-mongoose. Extension point \u2014 no concrete data-access logic is scaffolded yet.",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"scripts": {
+		"build": "tsc --build",
+		"typecheck": "tsc --noEmit",
+		"watch": "tsc --build --watch",
+		"lint": "biome lint .",
+		"test": "vitest run",
+		"test:coverage": "vitest run --coverage",
+		"clean": "rimraf dist *.tsbuildinfo"
+	},
+	"dependencies": {
+		"@axc/domain": "workspace:*"
+	},
+	"devDependencies": {
+		"@cellix/config-typescript": "workspace:*",
+		"@types/node": "catalog:",
+		"@vitest/coverage-v8": "catalog:",
+		"rimraf": "catalog:",
+		"typescript": "catalog:",
+		"vitest": "catalog:"
+	}
+}

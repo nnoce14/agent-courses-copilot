@@ -1,0 +1,106 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.5.3/schema.json",
+	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+	"files": {
+		"ignoreUnknown": false,
+		"includes": [
+			"**",
+			"!**/dist",
+			"!**/build",
+			"!**/deploy",
+			"!**/target",
+			"!**/node_modules",
+			"!**/coverage",
+			"!**/.turbo",
+			"!**/*.tsbuildinfo",
+			"!**/generated.*",
+			"!**/*.generated.*"
+		]
+	},
+	"formatter": {
+		"enabled": true,
+		"indentStyle": "tab",
+		"indentWidth": 2,
+		"attributePosition": "multiline",
+		"lineWidth": 160
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"recommended": true,
+			"complexity": {
+				"noAdjacentSpacesInRegex": "error",
+				"noExtraBooleanCast": "error",
+				"noStaticOnlyClass": "error",
+				"noUselessCatch": "error",
+				"noUselessConstructor": "error",
+				"noUselessTypeConstraint": "error"
+			},
+			"correctness": {
+				"noConstAssign": "error",
+				"noConstantCondition": "error",
+				"noEmptyPattern": "error",
+				"noUnusedVariables": "error",
+				"noUndeclaredVariables": "error",
+				"noUnreachable": "error"
+			},
+			"style": {
+				"noCommonJs": "error",
+				"noNonNullAssertion": "error",
+				"useArrayLiterals": "error",
+				"useAsConstAssertion": "error",
+				"useLiteralEnumMembers": "error"
+			},
+			"suspicious": {
+				"noAsyncPromiseExecutor": "error",
+				"noDebugger": "error",
+				"noDuplicateClassMembers": "error",
+				"noDuplicateObjectKeys": "error",
+				"noEmptyBlockStatements": "error",
+				"noExplicitAny": "error",
+				"noConsole": "off"
+			}
+		},
+		"includes": [
+			"**/src/**",
+			"**/tests/**",
+			"**/features/**",
+			"!*.config.*",
+			"!**/*.config.*",
+			"!**/node_modules/**",
+			"!**/dist/**",
+			"!**/*.d.ts",
+			"!**/package.json",
+			"!**/coverage/**",
+			"!**/*.generated.ts"
+		]
+	},
+	"javascript": { "formatter": { "quoteStyle": "single" } },
+	"overrides": [
+		{
+			"includes": ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
+			"linter": {
+				"rules": {
+					"style": { "useConst": "error" },
+					"suspicious": { "noVar": "error" }
+				}
+			}
+		},
+		{
+			"includes": ["scripts/**/*.{js,cjs,mjs}"],
+			"linter": { "rules": { "style": { "noCommonJs": "off" } } }
+		},
+		{
+			"includes": ["**/src/index.ts"],
+			"linter": {
+				"rules": {
+					"performance": { "noBarrelFile": "off", "noReExportAll": "off" }
+				}
+			}
+		}
+	],
+	"assist": {
+		"enabled": true,
+		"actions": { "source": { "organizeImports": "on" } }
+	}
+}

@@ -1,0 +1,45 @@
+{
+	"name": "@apps/docs",
+	"version": "0.1.0",
+	"private": true,
+	"license": "MIT",
+	"description": "Docusaurus documentation site for agentCourses (axc): API docs, MADR architecture decision records, and the requirements traceability matrix (SRTM).",
+	"scripts": {
+		"dev": "portless run docusaurus start --port \"$PORT\"",
+		"start:dev-server": "docusaurus start",
+		"build": "docusaurus build",
+		"start": "docusaurus serve --port \"${PORT:-3300}\"",
+		"typecheck": "tsc --noEmit",
+		"lint": "biome lint .",
+		"test": "echo 'no unit tests for the docs site' && exit 0",
+		"clean": "docusaurus clear"
+	},
+	"dependencies": {
+		"@docusaurus/core": "3.10.1",
+		"@docusaurus/preset-classic": "3.10.1",
+		"react": "^19.2.7",
+		"react-dom": "^19.2.7"
+	},
+	"devDependencies": {
+		"@cellix/config-typescript": "workspace:*",
+		"@docusaurus/module-type-aliases": "3.10.1",
+		"@docusaurus/plugin-content-docs": "3.10.1",
+		"@docusaurus/types": "3.10.1",
+		"typescript": "catalog:"
+	},
+	"browserslist": {
+		"production": [
+			">0.5%",
+			"not dead",
+			"not op_mini all"
+		],
+		"development": [
+			"last 1 chrome version",
+			"last 1 firefox version",
+			"last 1 safari version"
+		]
+	},
+	"engines": {
+		"node": ">=24"
+	}
+}

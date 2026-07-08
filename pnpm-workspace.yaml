@@ -1,0 +1,77 @@
+packages:
+  - "apps/*"
+  - "packages/cellix/*"
+  - "packages/axc-verification/*"
+  - "packages/axc/*"
+
+engineStrict: true
+
+# Force a patched transitive version to resolve GHSA-5c6j-r48x-rmvq
+# (serialize-javascript RCE) pulled in by Docusaurus's webpack bundler
+# plugins. See scripts/verify/README.md / root README "Known Findings"
+# for details — this is validated by `pnpm run audit`.
+overrides:
+  serialize-javascript@<7.0.3: ">=7.0.3"
+
+catalog:
+  "@azure/functions": 4.16.1
+  "@biomejs/biome": 2.5.3
+  "@cucumber/cucumber": ^13.0.0
+  "@marplex/hono-azurefunc-adapter": 1.0.1
+  "@serenity-js/assertions": 3.44.1
+  "@serenity-js/console-reporter": 3.44.1
+  "@serenity-js/core": 3.44.1
+  "@serenity-js/cucumber": 3.44.1
+  "@serenity-js/rest": 3.44.1
+  "@serenity-js/serenity-bdd": 3.44.1
+  "@types/node": ^24.0.0
+  "@vitest/coverage-v8": ^3.2.4
+  archunit: ^2.3.3
+  hono: ^4.9.10
+  knip: ^6.25.0
+  mongodb-memory-server-core: ^10.2.1
+  mongoose: ^8.19.1
+  rimraf: ^6.0.1
+  rolldown: ^1.1.5
+  typescript: ^5.9.3
+  vitest: ^3.2.4
+
+# `pnpm >= 11` blocks lifecycle scripts by default; this project relies on that
+# behavior (per project policy: "no use of npm/yarn, do not allow scripts").
+# Packages that legitimately need a build step for local dev are allow-listed here.
+onlyBuiltDependencies:
+  - mongodb-memory-server-core
+
+auditConfig:
+  ignoreGhsas: []
+
+minimumReleaseAgeExclude:
+  - '@biomejs/biome@2.5.3'
+  - '@biomejs/cli-darwin-arm64@2.5.3'
+  - '@biomejs/cli-darwin-x64@2.5.3'
+  - '@biomejs/cli-linux-arm64-musl@2.5.3'
+  - '@biomejs/cli-linux-arm64@2.5.3'
+  - '@biomejs/cli-linux-x64-musl@2.5.3'
+  - '@biomejs/cli-linux-x64@2.5.3'
+  - '@biomejs/cli-win32-arm64@2.5.3'
+  - '@biomejs/cli-win32-x64@2.5.3'
+  - '@rolldown/binding-android-arm64@1.1.5'
+  - '@rolldown/binding-darwin-arm64@1.1.5'
+  - '@rolldown/binding-darwin-x64@1.1.5'
+  - '@rolldown/binding-freebsd-x64@1.1.5'
+  - '@rolldown/binding-linux-arm-gnueabihf@1.1.5'
+  - '@rolldown/binding-linux-arm64-gnu@1.1.5'
+  - '@rolldown/binding-linux-arm64-musl@1.1.5'
+  - '@rolldown/binding-linux-ppc64-gnu@1.1.5'
+  - '@rolldown/binding-linux-s390x-gnu@1.1.5'
+  - '@rolldown/binding-linux-x64-gnu@1.1.5'
+  - '@rolldown/binding-linux-x64-musl@1.1.5'
+  - '@rolldown/binding-openharmony-arm64@1.1.5'
+  - '@rolldown/binding-wasm32-wasi@1.1.5'
+  - '@rolldown/binding-win32-arm64-msvc@1.1.5'
+  - '@rolldown/binding-win32-x64-msvc@1.1.5'
+  - rolldown@1.1.5
+
+allowBuilds:
+  core-js: false
+  esbuild: false

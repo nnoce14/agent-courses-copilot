@@ -1,0 +1,10 @@
+{
+	"extends": "@cellix/config-typescript/node",
+	"compilerOptions": {
+		"noEmit": true,
+		"composite": false,
+		"incremental": false,
+		"rootDir": "src"
+	},
+	"include": ["src", "features"]
+}

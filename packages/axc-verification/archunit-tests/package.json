@@ -1,0 +1,25 @@
+{
+	"name": "@axc-verification/archunit-tests",
+	"version": "0.1.0",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"description": "Architecture fitness tests enforcing the agentCourses (axc) layering rules across the monorepo (domain -> application-services -> rest, persistence -> service-mongoose).",
+	"scripts": {
+		"build": "tsc --noEmit",
+		"typecheck": "tsc --noEmit",
+		"lint": "biome lint .",
+		"test": "vitest run",
+		"test:arch": "vitest run",
+		"test:coverage": "pnpm run test",
+		"clean": "rimraf *.tsbuildinfo"
+	},
+	"devDependencies": {
+		"@cellix/config-typescript": "workspace:*",
+		"@types/node": "catalog:",
+		"archunit": "catalog:",
+		"rimraf": "catalog:",
+		"typescript": "catalog:",
+		"vitest": "catalog:"
+	}
+}

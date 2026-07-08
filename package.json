@@ -1,0 +1,47 @@
+{
+	"name": "agentcourses",
+	"version": "0.1.0",
+	"description": "agentCourses (axc) — a dark software factory where coding agents build functionality in isolated git worktrees, gated by automated quality, architecture, security, and BDD checks.",
+	"type": "module",
+	"private": true,
+	"license": "MIT",
+	"packageManager": "pnpm@11.10.0",
+	"engines": {
+		"node": ">=24"
+	},
+	"scripts": {
+		"dev": "turbo watch dev",
+		"build": "turbo run build",
+		"start": "turbo run start --filter=@apps/api",
+		"test": "turbo run test test:acceptance",
+		"test:unit": "turbo run test",
+		"test:arch": "turbo run test:arch",
+		"test:acceptance": "turbo run test:acceptance --filter=@axc-verification/acceptance-api",
+		"test:coverage": "turbo run test:coverage",
+		"lint": "turbo run lint",
+		"format": "biome format --write .",
+		"format:check": "biome format .",
+		"format:staged": "biome check --write --staged --no-errors-on-unmatched",
+		"knip": "knip",
+		"deps:policy": "node scripts/verify/check-dependency-scripts-policy.mjs",
+		"e18e": "pnpm dlx @e18e/cli analyze --src \"{apps,packages}/**/src/**/*.{ts,tsx,js,mjs,cjs}\" --log-level error",
+		"e18e:report": "pnpm dlx @e18e/cli analyze --src \"{apps,packages}/**/src/**/*.{ts,tsx,js,mjs,cjs}\"",
+		"audit": "(pnpm audit --audit-level=high --prod) && (pnpm audit --audit-level=critical --dev)",
+		"snyk": "node scripts/verify/run-snyk.mjs",
+		"verify": "node scripts/verify/run-verify.mjs",
+		"clean": "turbo run clean && rimraf node_modules",
+		"prepare": "husky"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "catalog:",
+		"@types/node": "catalog:",
+		"husky": "^9.1.7",
+		"knip": "catalog:",
+		"lint-staged": "^17.0.8",
+		"portless": "^0.15.1",
+		"rimraf": "catalog:",
+		"turbo": "^2.10.4",
+		"typescript": "catalog:",
+		"yaml": "^2.9.0"
+	}
+}
