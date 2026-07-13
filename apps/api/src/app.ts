@@ -1,6 +1,7 @@
-import { createGetHealthcheckQuery } from '@axc/application-services';
+import { createGetHealthcheckQuery, createSearchCoursesQuery } from '@axc/application-services';
 import { isEnvironment } from '@axc/domain';
 import { createRestApp } from '@axc/rest';
+import { createInMemoryCourseRepository } from '@axc/service-mongoose';
 import type { Hono } from 'hono';
 
 const SERVICE_NAME = 'agentCourses-api';
@@ -25,5 +26,8 @@ export function createApp(): Hono {
 		environment: resolveEnvironment(),
 	});
 
-	return createRestApp({ getHealthcheck });
+	const courseRepository = createInMemoryCourseRepository();
+	const searchCourses = createSearchCoursesQuery({ courseRepository });
+
+	return createRestApp({ getHealthcheck, searchCourses });
 }

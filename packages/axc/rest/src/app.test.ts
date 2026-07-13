@@ -11,6 +11,13 @@ describe('GET /health', () => {
 				environment: 'test',
 				timestamp: '2026-01-01T00:00:00.000Z',
 			}),
+			searchCourses: async () => ({
+				items: [],
+				page: 1,
+				pageSize: 10,
+				totalItems: 0,
+				totalPages: 0,
+			}),
 		});
 
 		const response = await app.request('/health');

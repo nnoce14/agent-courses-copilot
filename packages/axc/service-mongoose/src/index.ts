@@ -10,5 +10,7 @@
  * avoids native build scripts, which are blocked by this workspace's pnpm
  * policy) so contributors don't need a real MongoDB instance running.
  */
+
+export { createInMemoryCourseRepository } from './courses/in-memory-course.repository.ts';
 export type { MongooseConnectionOptions } from './mongoose-connection.ts';
 export { createMongooseConnection } from './mongoose-connection.ts';

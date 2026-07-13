@@ -17,4 +17,16 @@ describe('composition root: createApp', () => {
 		expect(typeof body['timestamp']).toBe('string');
 		expect(() => new Date(body['timestamp'] as string).toISOString()).not.toThrow();
 	});
+
+	it('wires GET /api/courses to the in-memory course fixture repository', async () => {
+		const app = createApp();
+
+		const response = await app.request('/api/courses');
+		const body = (await response.json()) as { items: unknown[]; totalItems: number; totalPages: number };
+
+		expect(response.status).toBe(200);
+		expect(body.items).toBeInstanceOf(Array);
+		expect(body.totalItems).toBeGreaterThanOrEqual(12);
+		expect(body.totalPages).toBeGreaterThanOrEqual(1);
+	});
 });

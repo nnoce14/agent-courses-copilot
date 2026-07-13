@@ -23,6 +23,7 @@
 		"clean": "rimraf dist *.tsbuildinfo"
 	},
 	"dependencies": {
+		"@axc/domain": "workspace:*",
 		"@axc/persistence": "workspace:*",
 		"mongoose": "catalog:"
 	},
