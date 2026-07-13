@@ -5,7 +5,8 @@
  * `apps/api` so this package can exercise the axc packages directly without a
  * workspace dependency on the composition root.
  */
-import { createGetHealthcheckQuery } from '@axc/application-services';
+import { createGetHealthcheckQuery, createSearchCoursesQuery } from '@axc/application-services';
+import { allCourses, searchCourses } from '@axc/domain';
 import { createRestApp } from '@axc/rest';
 import { type ServerType, serve } from '@hono/node-server';
 
@@ -20,7 +21,13 @@ export async function startTestServer(): Promise<TestServer> {
 		projectCode: 'axc',
 		environment: 'test',
 	});
-	const app = createRestApp({ getHealthcheck });
+	const courseRepository = {
+		async search(criteria: Parameters<typeof searchCourses>[1]) {
+			return searchCourses(allCourses, criteria);
+		},
+	};
+	const searchCoursesQuery = createSearchCoursesQuery({ courseRepository });
+	const app = createRestApp({ getHealthcheck, searchCourses: searchCoursesQuery });
 
 	const server: ServerType = await new Promise((resolve) => {
 		const instance = serve({ fetch: app.fetch, port: 0 }, () => resolve(instance));

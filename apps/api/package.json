@@ -22,6 +22,7 @@
 		"@axc/application-services": "workspace:*",
 		"@axc/domain": "workspace:*",
 		"@axc/rest": "workspace:*",
+		"@axc/service-mongoose": "workspace:*",
 		"@azure/functions": "catalog:",
 		"@hono/node-server": "^2.0.8",
 		"@marplex/hono-azurefunc-adapter": "catalog:",

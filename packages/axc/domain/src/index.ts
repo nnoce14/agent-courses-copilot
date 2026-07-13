@@ -12,6 +12,27 @@
  * reference patterns (aggregates, value objects, domain events, seedwork).
  */
 
+export { allCourses } from './courses/course.fixture.ts';
+export type {
+	Course,
+	CourseModality,
+	CourseSearchCriteria,
+	CourseSortField,
+	CourseStatus,
+	CreateCourseOptions,
+	PaginatedCourses,
+} from './courses/course.ts';
+export {
+	courseModalities,
+	courseSortFields,
+	courseStatuses,
+	createCourse,
+	isCourseModality,
+	isCourseSortField,
+	isCourseStatus,
+} from './courses/course.ts';
+export type { CourseRepository } from './courses/course-repository.ts';
+export { searchCourses } from './courses/course-search.ts';
 export type { Clock } from './healthcheck/clock.ts';
 export { systemClock } from './healthcheck/clock.ts';
 export type { Environment } from './healthcheck/environment.ts';
